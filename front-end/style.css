@@ -133,7 +133,7 @@ body{
 
 /* HOVER AMARELO */
 .opcoes p:hover {
-    background-color: #FFC107; /* amarelo bonito */
+    background-color: #FFC107;
     color: black;
     transform: translateY(-4px);
     box-shadow: 0 6px 15px rgba(0,0,0,0.3);
@@ -265,6 +265,8 @@ body{
     width: 220px;
     text-align: center;
     cursor: pointer;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color:#2e2c2c
 }
 
 .ver u {
