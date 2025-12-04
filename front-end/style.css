@@ -12,6 +12,7 @@ body{
     align-items: center;
     justify-content: center;
 }
+
 .painel{
     display: flex;
     justify-content: center;
@@ -22,6 +23,7 @@ body{
     gap: 300px;
     box-shadow: 0px 6px 1em #888;
 }
+
 .logo {
     height: 60px;
     width: 180px;
@@ -551,4 +553,16 @@ button:hover {
 
 .logo:hover{
     transform: translateY(-3px);
+}
+
+.error-message {
+    color: red;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.success-message {
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
 }

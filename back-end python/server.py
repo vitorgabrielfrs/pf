@@ -12,43 +12,55 @@ def conectar():
 def home():
     return "Servidor Python rodando!"
 
+
+# ✅ DEIXE SÓ ESTA FUNÇÃO AQUI (APENAS UMA!)
 @app.route("/matricula", methods=["POST"])
 def matricula():
-    dados = request.json
+    try:
+        dados = request.get_json()
+        print("DADOS RECEBIDOS:", dados)
 
-    conn = conectar()
-    cursor = conn.cursor()
+        conn = conectar()
+        cursor = conn.cursor()
 
-    cursor.execute("""
-        INSERT INTO matriculas (
-            nome, cpf, nascimento, sexo, telefone, email,
-            endereco, cidade, estado, escolaridade,
-            curso, turno, observacoes, senha
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """, (
-        dados["nome"],
-        dados["cpf"],
-        dados["nascimento"],
-        dados["sexo"],
-        dados["telefone"],
-        dados["email"],
-        dados["endereco"],
-        dados["cidade"],
-        dados["estado"],
-        dados["escolaridade"],
-        dados["curso"],
-        dados["turno"],
-        dados["observacoes"],
-        dados["senha"]
-    ))
+        cursor.execute("""
+            INSERT INTO matriculas (
+                nome, cpf, nascimento, sexo, telefone, email,
+                endereco, cidade, estado, escolaridade,
+                curso, turno, observacoes, senha
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            dados["nome"],
+            dados["cpf"],
+            dados["nascimento"],
+            dados["sexo"],
+            dados["telefone"],
+            dados["email"],
+            dados["endereco"],
+            dados["cidade"],
+            dados["estado"],
+            dados["escolaridade"],
+            dados["curso"],
+            dados["turno"],
+            dados["observacoes"],
+            dados["senha"]
+        ))
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+        conn.close()
 
-    return jsonify({
-        "sucesso": True,
-        "mensagem": "Matrícula salva com sucesso no banco!"
-    })
+        return jsonify({
+            "sucesso": True,
+            "mensagem": "Matrícula salva com sucesso no banco!"
+        })
+
+    except Exception as e:
+        print("ERRO NO BACKEND:", e)
+        return jsonify({
+            "sucesso": False,
+            "mensagem": "Erro no servidor"
+        }), 500
+
 
 @app.route("/matriculas", methods=["GET"])
 def listar():
@@ -61,6 +73,7 @@ def listar():
     conn.close()
 
     return jsonify(dados)
+
 
 if __name__ == "__main__":
     app.run(port=3000, debug=True)
