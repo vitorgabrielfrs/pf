@@ -26,7 +26,6 @@ def criar_tabela():
             senha TEXT
         )
     """)
-
     conn.commit()
     conn.close()
 
